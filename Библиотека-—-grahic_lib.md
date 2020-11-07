@@ -54,23 +54,23 @@ detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None]
 
 _Методы класса:_
 ```
-point(*, size: int = 5, color: str = 'black') -> None
-oval(*, thickness: int = 2, bgcolor: str, outcolor: str) -> None
-line(*, thickness: int = 2, bgcolor: str = None, outcolor: str = 'black') -> None
-rectangle(*, thickness: int = 2, bgcolor: str = None, outcolor: str = 'black') -> None
-move(*, mouse_speed: int = 5) -> None
+point(*, size: int = DEFAULT_SIZE, color: str = DEFAULT_FIRST_COLOR) -> None
+oval(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
+line(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
+rectangle(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
+move(*, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None
 ```
 1. **`class Events(root: tkinter.Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas)`** — в этом классе содержатся все бинды для кнопок графического интерфейса приложения
 
 _Методы класса:_
 ```
 event_btnClear() -> None
-event_btnBrush_Event(*, size: int = 5, color: str = 'black') -> None
-event_btnCreateLine(*, thickness: int = 2, color: str = 'black') -> None
-event_btnCreateOval(*, thickness: int = 2, bgcolor: str = None, outcolor: str = 'black') -> None
-event_btnCreateRectangle(*, thickness: int = 2, bgcolor: str = None, outcolor: str = 'black') -> None
+event_btnBrush_Event(*, size: int = DEFAULT_SIZE, color: str = DEFAULT_FIRST_COLOR) -> None
+event_btnCreateLine(*, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None
+event_btnCreateOval(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
+event_btnCreateRectangle(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
 event_undo() -> None
-event_move(*, mouse_speed: int = 5) -> None
+event_move(*, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None
 ```
 
 <sub>  Последнее обновление: 7.11.2020 </sub>
