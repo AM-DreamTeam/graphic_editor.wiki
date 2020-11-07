@@ -50,7 +50,7 @@ transform_coords(old_coords: Tuple[int], new_coords: Tuple[int]) -> Tuple[int]
 transform_line_coords(old_coords: Tuple[int], new_coords: Tuple[int]) -> Tuple[int]
 detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None]
 ```
-1. **`class Draw(event: tkinter.Event, canvas: _custom_objects.CustomCanvas)`** — в этом классе прописана вся логика работы с графическими примитивами
+2. **`class Draw(event: tkinter.Event, canvas: _custom_objects.CustomCanvas)`** — в этом классе прописана вся логика работы с графическими примитивами
 
 _Методы класса:_
 ```
@@ -60,7 +60,7 @@ line(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR,
 rectangle(*, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None
 move(*, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None
 ```
-1. **`class Events(root: tkinter.Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas)`** — в этом классе содержатся все бинды для кнопок графического интерфейса приложения
+3. **`class Events(root: tkinter.Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas)`** — в этом классе содержатся все бинды для кнопок графического интерфейса приложения
 
 _Методы класса:_
 ```
