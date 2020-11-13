@@ -1,4 +1,6 @@
-## В библиотеке содержатся следующие модули:
+<a id="start">
+   <h1> В библиотеке содержатся следующие модули: </h1>
+</a>
 1. [**`__init__.py`**](#init) — инициализирует графическое ядро
 1. [**`_graphic_core.py`**](#graphic_core) — графическое ядро для работы с примитивами
 1. [**`_defaults.py`**](#defaults) — хранит стандартные настройки графических примитивов
@@ -142,5 +144,10 @@ class Events:
     def event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
 ```
 
+<p align="center">
+   <a href="#start">
+      start
+   </a>
+</p>
 
 <sub>  Последнее обновление: 13.11.2020 </sub>
