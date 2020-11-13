@@ -1,11 +1,50 @@
-## В библиотеке содержится три модуля:
-1. **`_custom_objects.py`** — модуль с настраиваемыми объектами
-1. **`_defaults.py`** — модуль, который хранит стандартные настройки объектов
-1. **`_graphic_primitives.py`** — основной модуль, в котором прописана всё логика работы с объектами
+## В библиотеке содержатся следующие модули:
+1. **[`__init__.py`](#__init__.py)** — инициализирует графическое ядро
+1. **`_graphic_core.py`** — графическое ядро для работы с примитивами
+1. **`_defaults.py`** — хранит стандартные настройки графических примитивов
+1. **`_custom_objects.py`** — содержит новые настраиваемые объекты
+1. **`_basic.py`** — описаны базовые функции для реализации графических примитивов
+1. **`_draw.py`** — содержит все методы с логикой работы графических объектов
+1. **`_events.py`** — содержит все события для работы с окном
+
+<p align="center">
+  <img src='https://www.linkpicture.com/q/Структура-graphic_lib.png' type='image'>
+</p>
 
 ***
 
-## `_custom_objects.py`
+# `__init__.py`
+```diff
+from . import _graphic_core
+
+!~ __version__ = "in developing ..." ~!
+
+__all__ = ["_graphic_core"]
+```
+
+***
+
+### `_defaults.py`
+Стандартные настройки, которые есть в этом модуле:
+```
+DEFAULT_USED_EVENTS: Tuple[str] - события, которые используются
+
+DEFAULT_FIRST_COLOR: str - основной цвет или цвет обводки для графического примитива
+DEFAULT_SECOND_COLOR: (None, str) - дополнительный цвет (цвет заливки) для графического примитива
+DEFAULT_BRUSH_SIZE: int - размер кисти
+DEFAULT_ERASER_SIZE: int - размер ластика
+DEFAULT_THICKNESS: int - ширина обводки графического примитива
+
+DEFAULT_MOUSE_SPEED: int - скорость передвижения объектов на слое (canvas'e)
+
+DEFAULT_CANVAS_W: int - ширина слоя (canvas'a)
+DEFAULT_CANVAS_H: int - высота слоя (canvas'a)
+DEFAULT_CANVAS_BG: str - заливка слоя (canvas'a)
+```
+
+***
+
+### `_custom_objects.py`
 ``` 
 CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
         
@@ -14,34 +53,15 @@ CustomCanvas(tkinter.Canvas) - для того, чтобы не портить c
             * obj_oval: None or Oval - временное хранилище эллипса
             * obj_line: None or Line - временное хранилище прямой (отрезка)
             * obj_rectangle: None or Rectangle - временное хранилище прямоугольника
+            * line_sequences: list - хранение последовательности линий
             * obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
             * obj_tag: None or str - временное хранилище tag'ов объектов, на которые нажимает пользователь
 ```
 
 ***
 
-## `_defaults.py`
-Стандартные настройки, которые есть в этом модуле:
-```
-DEFAULT_USED_EVENTS - события, которые используются
-
-DEFAULT_FIRST_COLOR - основной цвет или цвет обводки для графического примитива
-DEFAULT_SECOND_COLOR - дополнительный цвет (цвет заливки) для графического примитива
-DEFAULT_SIZE - размер кисти
-DEFAULT_THICKNESS - ширина обводки графического примитива
-
-DEFAULT_MOUSE_SPEED - скорость передвижения объектов на слое (canvas'e)
-
-DEFAULT_CANVAS_W - ширина слоя (canvas'a)
-DEFAULT_CANVAS_H - высота слоя (canvas'a)
-DEFAULT_CANVAS_BG - заливка слоя (canvas'a)
-```
-
-***
-
-## `_graphic_primitives.py`
-Структуру этого модуля можно разделить на несколько частей:\
-1. **`class Basic`** — в основном хранит статические методы, которые используются в классах `Draw` и `Events`
+### `_basic.py`
+Хранит методы, которые используются в модулях `_draw.py` и `_events.py`
 
 _Методы класса:_
 ```
