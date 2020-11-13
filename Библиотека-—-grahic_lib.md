@@ -144,6 +144,7 @@ class Events:
     def event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
 ```
 
+
 <p align="center">
     <a href="#start"> В начало </a>
 </p>
