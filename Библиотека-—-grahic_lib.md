@@ -14,7 +14,7 @@
 ***
 
 <a name="init">
-    <h3>  __init__.py </h3>
+    <h2>  __init__.py </h2>
 </a>
 
 ```diff
