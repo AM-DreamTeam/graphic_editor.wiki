@@ -9,4 +9,4 @@
 1. [**`tkinter`**](https://docs.python.org/3/library/tkinter.html)
 1. [**`math`**](https://docs.python.org/3/library/math.html)
 1. [**`typing`**](https://docs.python.org/3/library/typing.html)
-1. [**`Pillow`**](https://pillow.readthedocs.io/en/stable/)
+1. [**`Pillow (Python Imaging Library)`**](https://pillow.readthedocs.io/en/stable/)
