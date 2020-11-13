@@ -14,8 +14,9 @@
 ***
 
 <a name="init">
-    <h3>  `__init__.py` </h3>
+    <h3>  __init__.py </h3>
 </a>
+
 ```diff
 from . import _graphic_core
 
