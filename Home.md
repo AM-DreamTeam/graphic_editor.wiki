@@ -1,3 +1,5 @@
+<h1 id="logo"> <img src='https://www.linkpicture.com/q/visualist.png' type='image' width="30" alt="visualist"> Документация </h1>
+
 ## Этот проект можно разделить на четыре части:
 1. Библиотека для работы с графическими примитивами — **`graphic_lib`**
 1. Библиотека для работы с изображениями
