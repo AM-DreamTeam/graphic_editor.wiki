@@ -57,6 +57,7 @@ DEFAULT_FIRST_COLOR: str - основной цвет или цвет обвод�
 DEFAULT_SECOND_COLOR: (None, str) - дополнительный цвет (цвет заливки) для графического примитива
 DEFAULT_BRUSH_SIZE: int - размер кисти
 DEFAULT_ERASER_SIZE: int - размер ластика
+DEFAULT_CHANGE_COLOR - цвет графического примитива при его смене на прошлый
 DEFAULT_THICKNESS: int - ширина обводки графического примитива
 
 DEFAULT_MOUSE_SPEED: int - скорость передвижения объектов на слое (canvas'e)
@@ -122,6 +123,7 @@ class Draw:
     oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
     rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
     move(self, *, mouse_speed: int =  DEFAULT_MOUSE_SPEED) -> None - двигает объекты на canvas'e (слое)
+    fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - перекрашивает объект на canvas'е (слое)
 ```
 
 ***
@@ -142,7 +144,8 @@ class Events:
     event_btnCreateRectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateRectangle (рисует прямоугольник)
     event_undo(self) -> None - событие для бинда отмены действия (Ctrl-z)
     event_move(self, *, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None - событие для кнопки btnMove (передвижение графических примитивов)
-    def event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
+    event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
+    event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
 ```
 
 
@@ -150,4 +153,4 @@ class Events:
     <a href="#start"> В начало </a>
 </p>
 
-<sub>  Последнее обновление: 13.11.2020 </sub>
+<sub>  Последнее обновление: 15.11.2020 </sub>
