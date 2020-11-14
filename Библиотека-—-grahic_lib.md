@@ -123,7 +123,8 @@ class Draw:
     oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
     rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
     move(self, *, mouse_speed: int =  DEFAULT_MOUSE_SPEED) -> None - двигает объекты на canvas'e (слое)
-    fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - перекрашивает объект на canvas'е (слое)
+    fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
+    quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
 ```
 
 ***
@@ -146,6 +147,7 @@ class Events:
     event_move(self, *, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None - событие для кнопки btnMove (передвижение графических примитивов)
     event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
     event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
+    event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
 ```
 
 
