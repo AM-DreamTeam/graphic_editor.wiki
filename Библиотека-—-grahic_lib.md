@@ -10,6 +10,10 @@
 1. [**`_draw.py`**](#draw) — содержит все методы с логикой работы графических объектов
 1. [**`_events.py`**](#events) — содержит все события для работы с окном
 
+***
+
+<h2> Архитектура библиотеки </h2>
+
 <p align="center">
   <img src='https://www.linkpicture.com/q/Структура-graphic_lib.png' type='image'>
 </p>
