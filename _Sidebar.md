@@ -3,7 +3,7 @@
 
 * [**`Оглавление`**](https://github.com/AM-DreamTeam/graphic_editor/wiki)
 
-<h5> Библиотеки </h5>
+<h3> Библиотеки </h3>
 
 * [**`Графические примитивы`**](https://github.com/AM-DreamTeam/graphic_editor/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0-%E2%80%94-grahic_lib)
 * **`Изображения`**
