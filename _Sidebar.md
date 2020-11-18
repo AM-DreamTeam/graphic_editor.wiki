@@ -1,7 +1,15 @@
 <img src='https://www.linkpicture.com/q/visualist.png' type='image' width="256" alt="visualist">
 <h1> Документация </h1>
 
-* [**`Оглавление`**](https://github.com/AM-DreamTeam/graphic_editor/wiki)
+<ul>
+    <li>
+        <h4>
+            <a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
+                Оглавление
+            </a>
+        </h4>
+    </li>
+</ul>
 
 <h3> Библиотеки </h3>
 
@@ -12,9 +20,29 @@
                 Графические примитивы
             </a>
         </h4>
-</ul>
- 
+    </li>
 
-* **`Изображения`**
-* **`Вёрстка`**
-* **`Фичи`**
+    <li>
+        <h4>
+            <a href="">
+                Изображения
+            </a>
+        </h4>
+    </li>
+
+    <li>
+        <h4>
+            <a href="">
+                Вёрстка
+            </a>
+        </h4>
+    </li>
+
+    <li>
+        <h4>
+            <a href="">
+                Фичи
+            </a>
+        </h4>
+    </li>
+</ul>
