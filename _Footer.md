@@ -1,4 +1,5 @@
-<img src='https://www.linkpicture.com/q/visualist.png' type='image' width="15" alt="visualist"> | <a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
+| 
+<a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
     🏠 Home
 </a> |
 <a href="https://github.com/AM-DreamTeam/graphic_editor">
