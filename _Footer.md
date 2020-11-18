@@ -10,4 +10,4 @@
 <a href="https://github.com/AM-DreamTeam/graphic_editor/projects">
     Projects
 </a> /
-Языки и методы программирования (2 курс 1 семестр).
+Языки и методы программирования (2 курс 1 семестр) — 2020.
