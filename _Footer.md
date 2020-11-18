@@ -1,8 +1,7 @@
-<b>
-   <a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
-       Home
-   </a>
-</b> /
+<a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
+    Home
+</a>
+ /
 <b>
    <a href="https://github.com/AM-DreamTeam/graphic_editor">
        Code
