@@ -1,10 +1,5 @@
-<center>
 <b>
-   <a href="">
+   <a href="https://github.com/AM-DreamTeam/graphic_editor/wiki">
        Home
    </a>
-</b>
-</center>
-<br>
-
-<center> Языки и методы программирования 2 курс 1 семестр </center>
+</b> / Языки и методы программирования (2 курс 1 семестр).
