@@ -157,7 +157,7 @@ class Events:
     event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
 ```
 
-<sub>  Последнее обновление: 21.11.2020 </sub>
+<sub> 🚧 Последнее обновление: 21.11.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
