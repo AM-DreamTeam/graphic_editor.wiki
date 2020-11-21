@@ -87,6 +87,7 @@ CustomCanvas(tkinter.Canvas) - для того, чтобы не портить c
             * obj_rectangle: None or Rectangle - временное хранилище прямоугольника
             * line_sequences: list - хранение последовательности линий
             * obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
+            * start_point: None or Tuple[int, int] - хранит начальную точку для многоугольников
             * obj_tag: None or str - временное хранилище tag'ов объектов, на которые нажимает пользователь
 ```
 
@@ -126,6 +127,7 @@ class Draw:
     line(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - рисует линию по заданным точкам
     oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
     rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
+    polygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
     move(self, *, mouse_speed: int =  DEFAULT_MOUSE_SPEED) -> None - двигает объекты на canvas'e (слое)
     fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
     quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
@@ -147,6 +149,7 @@ class Events:
     event_btnCreateLine(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateLine (рисует отрезок)
     event_btnCreateOval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateOval (рисует эллипс)
     event_btnCreateRectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateRectangle (рисует прямоугольник)
+    event_btnCreatePolygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreatePolygon
     event_undo(self) -> None - событие для бинда отмены действия (Ctrl-z)
     event_move(self, *, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None - событие для кнопки btnMove (передвижение графических примитивов)
     event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
@@ -154,7 +157,7 @@ class Events:
     event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
 ```
 
-<sub>  Последнее обновление: 15.11.2020 </sub>
+<sub>  Последнее обновление: 21.11.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
