@@ -89,6 +89,7 @@ CustomCanvas(tkinter.Canvas) - для того, чтобы не портить c
             * obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
             * start_point: None or Tuple[int, int] - хранит начальную точку для многоугольников
             * obj_tag: None or str - временное хранилище tag'ов объектов, на которые нажимает пользователь
+            * hover: bool - хранит логическое значение, находится ли курсор над canvas'ом или нет
 ```
 
 ***
@@ -108,7 +109,7 @@ point_max_y(points: Iterable) -> int - ищет максимальную орд�
 reset(function: Callable[..., None]) -> Callable[..., None] - декоратор, который очищает бинды и удаляет "старые точки" графических примитивов
 transform_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты прямоугольного объекта в квадратные
 transform_line_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты линии в вертикальное или горизонтальное положение
-transform_brush_sequence(point_storage: Iterable) -> Tuple[(int, float), (int, float), (int, float), (int, float)] - находит координаты прямоугольника, который описывает последовательность прямых
+transform_line_sequence(point_storage: Iterable) -> Tuple[(int, float), (int, float), (int, float), (int, float)] - находит координаты прямоугольника, который описывает последовательность прямых
 detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None] - определяет tag объекта, на который нажимает пользователь
 ```
 
@@ -131,6 +132,7 @@ class Draw:
     move(self, *, mouse_speed: int =  DEFAULT_MOUSE_SPEED) -> None - двигает объекты на canvas'e (слое)
     fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
     quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
+    on_canvas(self) -> None - проверяет находится ли курсор на canvas'е (слое) или нет
 ```
 
 ***
@@ -155,6 +157,7 @@ class Events:
     event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
     event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
     event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
+    event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
 ```
 
 <sub> 🚧 Последнее обновление: 21.11.2020 </sub>
