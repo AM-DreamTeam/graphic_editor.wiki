@@ -160,7 +160,7 @@ class Events:
     event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
 ```
 
-<sub> 🚧 Последнее обновление: 21.11.2020 </sub>
+<sub> 🚧 Последнее обновление: 22.11.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
