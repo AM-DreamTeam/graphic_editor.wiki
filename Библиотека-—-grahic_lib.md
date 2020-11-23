@@ -58,7 +58,7 @@ from ._events import *
 DEFAULT_USED_EVENTS: Tuple[str] - события, которые используются
 
 DEFAULT_FIRST_COLOR: str - основной цвет или цвет обводки для графического примитива
-DEFAULT_SECOND_COLOR: (None, str) - дополнительный цвет (цвет заливки) для графического примитива
+DEFAULT_SECOND_COLOR: str - дополнительный цвет (цвет заливки) для графического примитива
 DEFAULT_BRUSH_SIZE: int - размер кисти
 DEFAULT_ERASER_SIZE: int - размер ластика
 DEFAULT_CHANGE_COLOR - цвет графического примитива при его смене на прошлый
