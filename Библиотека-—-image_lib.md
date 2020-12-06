@@ -94,6 +94,32 @@ class CustomCanvas(Canvas): - холст, в полях которого хра�
         " ~ image_lib ~ " - словарь для хранения данных об изображениях, расположенных на холсте
         self.img: dict
         ...
+
+class NotebookTabs(Notebook): - класс, в котором реализованы методы закрытия и восстановления вкладок виджета tkinter.ttk.Notebook
+    def __init__(self, *args, **kwargs): - инициализация
+        super().__init__(*args, **kwargs)
+        self._active = int
+        self._closed_tabs = []
+        ...
+
+    def on_close_press(self, event: Event) -> None: ... - фиксирование нажатия кнопки закрытия вкладки
+    def on_close_release(self, event: Event) -> None: ... - закрытие вкладки 
+    def reestablish_tab(self) -> None: ... - восстановление последней закрытой вкладки
+    def __initialize_custom_style(self) -> None: ... - придание "стиля"
+
+
+class CustomNotebook(NotebookTabs): - класс, в котором реализованы методы создания новой вкладки с установленных на ней холстом, а также переключения между ними и переинициализации ядер обработки (image_core и grahic_core)
+    def __init__(self, root: Tk, **kwargs) -> None: - инициализация
+        super().__init__(**kwargs)
+        self._count: int
+        self.root: Tk
+        self.image_processing: Img
+        self.events: Events
+        self._canvases: list
+        ...
+
+    def create_new_canvas(self) -> None: ... - создание новой рабочей поверхности (вкладки)
+    def select_curr_tab(self, event: Event) -> None: ... - выбор другой вкладки и переинициализация ядер обработки
 ```
 
 <sub> 🚧 Последнее обновление: 06.12.2020 </sub>
