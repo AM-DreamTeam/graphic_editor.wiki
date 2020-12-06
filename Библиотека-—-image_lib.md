@@ -64,7 +64,39 @@ class Img:
     def rotate_image(self, direction: str) -> None: ... - поворачивает изображение либо на 90, либо на 270 градусов (без графических примитивов)
 ```
 
-<sub> 🚧 Последнее обновление: 22.11.2020 </sub>
+***
+
+<a name="_custom_objects">
+    <h2>  _custom_objects.py </h2>
+</a>
+
+Настраиваемые объекты для удобной совместной работы всех библиотек:
+
+```
+class CustomCanvas(Canvas): - холст, в полях которого хранится информация об объектах, которые расположены на самом холсте
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+
+        " ~ graphic_lib ~ " - поля для хранения данных о графических примититвах
+        self.old_point: (None, Tuple[int, int])
+        self.obj_oval: (None, int)
+        self.obj_line: (None, int)
+        self.obj_rectangle: (None, int)
+        self.obj_horizontal_axis = (None, int)
+        self.obj_vertical_axis = (None, int)
+        self.line_sequences: list
+        self.obj_storage: dict
+        self.modified_objs: list
+        self.start_point: (None, Tuple[int, int])
+        self.obj_tag: (None, str)
+        self.hover: bool
+
+        " ~ image_lib ~ " - словарь для хранения данных об изображениях, расположенных на холсте
+        self.img: dict
+        ...
+```
+
+<sub> 🚧 Последнее обновление: 06.12.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
