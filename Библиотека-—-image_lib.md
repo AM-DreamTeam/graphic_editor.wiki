@@ -66,7 +66,7 @@ class Img:
 
 ***
 
-<a name="_custom_objects">
+<a name="custom_objects">
     <h2>  _custom_objects.py </h2>
 </a>
 
