@@ -34,27 +34,31 @@ from . import _image_processing
 ```
 
 ***
-<a name="events">
+<a name="image_processing">
     <h2> _events.py </h2>
 </a>
 
-В классе **`Events`** содержатся все бинды для кнопок графического интерфейса приложения
+В классе **`Img`** содержатся все методы для работы с изображениями
 
 ```
-class Events:
-    __init__(self, root: Tk, used_events: Tuple[str], canvas: CustomCanvas) -> None - инициализация класса
-    event_btnClear(self) -> None - cобытие для кнопки btnClear (очищает текущий слой - canvas)
-    event_btnBrush(self, *, size: int = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, debug_mode: bool = False) -> None - cобытие для кнопки btnBrush (рисует посладовательность точек-отрезков)
-    event_btnCreateLine(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateLine (рисует отрезок)
-    event_btnCreateOval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateOval (рисует эллипс)
-    event_btnCreateRectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateRectangle (рисует прямоугольник)
-    event_btnCreatePolygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreatePolygon
-    event_undo(self) -> None - событие для бинда отмены действия (Ctrl-z)
-    event_move(self, *, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None - событие для кнопки btnMove (передвижение графических примитивов)
-    event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
-    event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
-    event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
-    event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
+class Img:
+    def __init__(self, canvas: CustomCanvas) -> None: ... - инициализация класса
+    def set_image(self) -> None: ... - загрузка изображения на холст
+    def save_image(self) -> None: ... - сохранение изображения с холста (в том числе графических примитивов)
+    def return_image(self) -> None: ... - возвращает на экран предыдущее изображение
+    def grab(self, event: Event) -> None: ... - изменяет текущее положение курсора для нормальной прокрутки изображения
+    def drag(self, event: Event) -> None: ... - осуществляет прокрутку холста (при зажатии ПКМ)
+    def zoom(self, event: Event) -> None: ... - изменяет текущий коэффициент масштабирования для корректной работы метода redraw
+    def redraw(self, direction: str = "in") -> None: ... - осуществляет приближение или отдаление изображения (в том числе графических примитивов)
+    def apply_filter_1(self, f: StringVar) -> None: ... - применяет фильтры первой группы
+    def apply_filter_2(self, f: StringVar, per: Scale, event: Event) -> None: ... - применяет фильтры второй группы
+    def apply_filter_3(self, f: StringVar) -> None: ... - применяет фильтры третьей группы
+    def apply_filter_4(self) -> None: ... - применяет четвертый фильтр
+    def change_layers(self, red: Scale, green: Scale, blue: Scale, event: Event) -> None: ... - изменяет насыщенность каждого из 3 слоев: красного, зеленого или синего
+    def normalize_image(self) -> None: ... - нормализует изображение 
+    def append_image(self) -> None: - сохраняет изменения, внесенные после работы методов apply_filter_2 и change_layers
+    def reflect_image(self, direction: str) -> None:  ... - отражает изображение по вертикали или горизонтали (без графических примитивов)
+    def rotate_image(self, direction: str) -> None: ... - поворачивает изображение либо на 90, либо на 270 градусов (без графических примитивов)
 ```
 
 <sub> 🚧 Последнее обновление: 22.11.2020 </sub>
