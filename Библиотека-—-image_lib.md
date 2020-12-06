@@ -95,6 +95,7 @@ class CustomCanvas(Canvas): - холст, в полях которого хра�
         self.img: dict
         ...
 
+
 class NotebookTabs(Notebook): - класс, в котором реализованы методы закрытия и восстановления вкладок виджета tkinter.ttk.Notebook
     def __init__(self, *args, **kwargs): - инициализация
         super().__init__(*args, **kwargs)
