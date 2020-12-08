@@ -96,6 +96,8 @@ DEFAULT_FILTERS_3 = [
     <h2> _custom_objects.py </h2>
 </a>
 
+Настраиваемые объекты для удобной совместной работы всех библиотек:
+
 ``` 
 class CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
     def __init__(self, *args, **kwargs) -> None: - инициализация
