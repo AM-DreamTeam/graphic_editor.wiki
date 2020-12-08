@@ -98,22 +98,54 @@ DEFAULT_FILTERS_3 = [
 
 ``` 
 CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
-        
-      Атрибуты класса при инициализации:
-            * old_point: None or Tuple[int] - временное хранилище прошлых координат точки
-            * obj_oval: None or Oval - временное хранилище эллипса
-            * obj_line: None or Line - временное хранилище прямой (отрезка)
-            * obj_rectangle: None or Rectangle - временное хранилище прямоугольника
-            * obj_horizontal_axis: None or Line - временное хранилище для горизонтальной оси
-            * obj_vertical_axis: None or Line - временное хранилище для вертиальной оси
-            * line_sequences: list - хранение последовательности линий
-            * obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
-            * start_point: None or Tuple[int, int] - хранит начальную точку для многоугольников
-            * modified_objs = [] - хранит список тэгов изменённых объектов
-            * obj_tag: None or str - временное хранилище tag'ов объектов, на которые нажимает пользователь
-            * hover: bool - хранит логическое значение, находится ли курсор над canvas'ом или нет
-            * img: dict - словарь для хранения информации о холстах
-            * undo: dict - список для хранения метод с каким из двух типов объектов мы работали (с графическими примитивами или с фото)
+    def __init__(self, *args, **kwargs) -> None: - инициализация
+        super().__init__(*args, **kwargs)
+
+        self.old_point: (None, Tuple[int, int]) - временное хранилище прошлых координат точки
+        self.obj_oval: (None, int) - временное хранилище эллипса
+        self.obj_line: (None, int) - временное хранилище прямой (отрезка)
+        self.obj_rectangle: (None, int) - временное хранилище прямоугольника
+        self.obj_horizontal_axis = (None, int) - временное хранилище для горизонтальной оси
+        self.obj_vertical_axis = (None, int) - временное хранилище для вертиальной оси
+        self.line_sequences: list - хранение последовательности линий
+        self.obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
+        self.modified_objs: list - хранит список тэгов изменённых объектов
+        self.start_point: (None, Tuple[int, int]) - хранит начальную точку для многоугольников
+        self.obj_tag: (None, str) - временное хранилище tag'ов объектов, на которые нажимает пользователь
+        self.hover: bool - хранит логическое значение, находится ли курсор над canvas'ом или нет
+        self.img: dict - словарь для хранения информации о холстах
+        self.undo: list - список для хранения метод с каким из двух типов объектов мы работали (с графическими примитивами или с фото)
+
+
+class NotebookTabs(Notebook): - класс, в котором реализованы методы закрытия и восстановления вкладок виджета tkinter.ttk.Notebook
+    def __init__(self, *args, **kwargs): - инициализация
+        super().__init__(*args, **kwargs)
+        self._active: int - хранит id владки, которая сейчас открыта
+        self._closed_tabs: List - список закрытых вкладок
+
+    def on_close_press(self, event: Event) -> None - фиксирование нажатия кнопки закрытия вкладки
+    def on_close_release(self, event: Event) -> None - закрытие вкладки 
+    def reestablish_tab(self) -> None - восстановление последней закрытой вкладки
+    def __initialize_custom_style(self) -> None - придание "стиля"
+
+
+class CustomNotebook(NotebookTabs): - класс, в котором реализованы методы создания новой вкладки с установленных на ней холстом, а также переключения между ними и переинициализации ядер обработки (image_core и grahic_core)
+    def __init__(self, root: Tk, **kwargs) -> None: - инициализация
+        super().__init__(**kwargs)
+        self._count: int - количество слоёв (canavas'ов)
+        self.root: Tk - главное окно
+        self.image_processing: Img - ядро для работы с изображениями
+        self.events: Events - ядро для работы с графическими примитивами
+        self._canvases: list - список слоёв (canavas'ов)
+
+    def create_new_canvas(self) -> None - создание новой рабочей поверхности (вкладки)
+    def select_curr_tab(self, event: Event) -> None - выбор другой вкладки и переинициализация ядер обработки
 ```
 
 ***
+
+<sub> 🚧 Последнее обновление: 8.12.2020 </sub>
+
+<p align="center">
+    <a href="#start"> <b> В начало </b> </a>
+</p>
