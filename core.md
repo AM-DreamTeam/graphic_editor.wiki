@@ -97,7 +97,7 @@ DEFAULT_FILTERS_3 = [
 </a>
 
 ``` 
-CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
+class CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
     def __init__(self, *args, **kwargs) -> None: - инициализация
         super().__init__(*args, **kwargs)
 
@@ -117,7 +117,7 @@ CustomCanvas(tkinter.Canvas) - для того, чтобы не портить c
         self.undo: list - список для хранения метод с каким из двух типов объектов мы работали (с графическими примитивами или с фото)
 
 
-class NotebookTabs(Notebook): - класс, в котором реализованы методы закрытия и восстановления вкладок виджета tkinter.ttk.Notebook
+class NotebookTabs(tkinter.ttk.Notebook): - класс, в котором реализованы методы закрытия и восстановления вкладок виджета tkinter.ttk.Notebook
     def __init__(self, *args, **kwargs): - инициализация
         super().__init__(*args, **kwargs)
         self._active: int - хранит id владки, которая сейчас открыта
@@ -129,7 +129,7 @@ class NotebookTabs(Notebook): - класс, в котором реализова
     def __initialize_custom_style(self) -> None - придание "стиля"
 
 
-class CustomNotebook(NotebookTabs): - класс, в котором реализованы методы создания новой вкладки с установленных на ней холстом, а также переключения между ними и переинициализации ядер обработки (image_core и grahic_core)
+class CustomNotebook(tkinter.ttk.NotebookTabs): - класс, в котором реализованы методы создания новой вкладки с установленных на ней холстом, а также переключения между ними и переинициализации ядер обработки (image_core и grahic_core)
     def __init__(self, root: Tk, **kwargs) -> None: - инициализация
         super().__init__(**kwargs)
         self._count: int - количество слоёв (canavas'ов)
