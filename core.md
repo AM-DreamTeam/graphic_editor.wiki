@@ -17,10 +17,10 @@
 
 Инициализирует ядро:
 
-```diff
+```python
 from . import core
 
-!~ __version__ = "in developing ..." ~!
+__version__ = "in developing ..."
 
 __all__ = ["core"]
 ```
@@ -33,7 +33,7 @@ __all__ = ["core"]
 
 Ядро для работы с примитивами и изображениями:
 
-```
+```python
 from .image_lib._image_core import *
 from .graphic_lib._graphic_core import *
 from ._custom_objects import *
@@ -49,7 +49,8 @@ from ._defaults import *
 Стандартные настройки графических примитивов и изображений, которые создаёт пользователь:
 
 *Часть настроек* **`graphic_lib`**:
-```
+
+```python
 DEFAULT_USED_EVENTS: Tuple[str] - события, которые используются в редакторе
 
 DEFAULT_FIRST_COLOR: str - основной цвет или цвет обводки для графического примитива
@@ -65,7 +66,8 @@ DEFAULT_CANVAS_BG: str - заливка слоя (canvas'a)
 ```
 
 *Часть настроек* **`image_lib`**:
-```
+
+```python
 DEFAULT_FILTERS_1 = [
                     "blur",
                     "contour",
@@ -98,7 +100,7 @@ DEFAULT_FILTERS_3 = [
 
 Настраиваемые объекты для удобной совместной работы всех библиотек:
 
-``` 
+```python
 class CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
     def __init__(self, *args, **kwargs) -> None: - инициализация
         super().__init__(*args, **kwargs)
