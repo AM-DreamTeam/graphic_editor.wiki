@@ -112,7 +112,7 @@ class Draw:
 
 ```python
 class Events:
-    def__init__(self, root: Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas) -> None - инициализация класса
+    def__init__(self, root: tkinter.Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas) -> None - инициализация класса
     def event_btnClear(self) -> None - cобытие для кнопки btnClear (очищает текущий слой - canvas)
     def event_btnBrush(self, *, size: (int, float) = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, debug_mode: bool = False) -> None - cобытие для кнопки btnBrush (рисует последовательность точек-отрезков)
     def event_btnCreateLine(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateLine (рисует отрезок)
