@@ -104,7 +104,6 @@ DEFAULT_FILTERS_3 = [
 class CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
     def __init__(self, *args, **kwargs) -> None: - инициализация
         super().__init__(*args, **kwargs)
-
         self.old_point: (None, Tuple[int, int]) - временное хранилище прошлых координат точки
         self.obj_oval: (None, int) - временное хранилище эллипса
         self.obj_line: (None, int) - временное хранилище прямой (отрезка)
