@@ -4,8 +4,6 @@
 
 1. [**`__init__.py`**](#init) — инициализирует графическое ядро
 1. [**`_graphic_core.py`**](#graphic_core) — графическое ядро для работы с примитивами
-1. [**`_defaults.py`**](#defaults) — хранит стандартные настройки графических примитивов
-1. [**`_custom_objects.py`**](#custom_objects) — содержит новые настраиваемые объекты
 1. [**`_basic.py`**](#basic) — описаны базовые функции для реализации графических примитивов
 1. [**`_draw.py`**](#draw) — содержит все методы с логикой работы графических объектов
 1. [**`_events.py`**](#events) — содержит все события для работы с окном
@@ -45,51 +43,6 @@ __all__ = ["_graphic_core"]
 ```
 from ._custom_objects import *
 from ._events import *
-```
-
-***
-
-<a name="defaults">
-    <h2>  _defaults.py </h2>
-</a>
-
-Стандартные настройки графических примитивов, которые есть в этом модуле:
-```
-DEFAULT_USED_EVENTS: Tuple[str] - события, которые используются
-
-DEFAULT_FIRST_COLOR: str - основной цвет или цвет обводки для графического примитива
-DEFAULT_SECOND_COLOR: str - дополнительный цвет (цвет заливки) для графического примитива
-DEFAULT_BRUSH_SIZE: int - размер кисти
-DEFAULT_ERASER_SIZE: int - размер ластика
-DEFAULT_CHANGE_COLOR - цвет графического примитива при его смене на прошлый
-DEFAULT_THICKNESS: int - ширина обводки графического примитива
-
-DEFAULT_MOUSE_SPEED: int - скорость передвижения объектов на слое (canvas'e)
-
-DEFAULT_CANVAS_W: int - ширина слоя (canvas'a)
-DEFAULT_CANVAS_H: int - высота слоя (canvas'a)
-DEFAULT_CANVAS_BG: str - заливка слоя (canvas'a)
-```
-
-***
-
-<a name="custom_objects">
-    <h2> _custom_objects.py </h2>
-</a>
-
-``` 
-CustomCanvas(tkinter.Canvas) - для того, чтобы не портить canvas из моудля tkinter создадим класс с расширенными полями и методами
-        
-      Поля:
-            * old_point: None or Tuple[int] - временное хранилище прошлых координат точки
-            * obj_oval: None or Oval - временное хранилище эллипса
-            * obj_line: None or Line - временное хранилище прямой (отрезка)
-            * obj_rectangle: None or Rectangle - временное хранилище прямоугольника
-            * line_sequences: list - хранение последовательности линий
-            * obj_storage: dict - хранилище графических примитивов на слое (canvas'e)
-            * start_point: None or Tuple[int, int] - хранит начальную точку для многоугольников
-            * obj_tag: None or str - временное хранилище tag'ов объектов, на которые нажимает пользователь
-            * hover: bool - хранит логическое значение, находится ли курсор над canvas'ом или нет
 ```
 
 ***
@@ -160,7 +113,7 @@ class Events:
     event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
 ```
 
-<sub> 🚧 Последнее обновление: 22.11.2020 </sub>
+<sub> 🚧 Последнее обновление: 8.12.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
