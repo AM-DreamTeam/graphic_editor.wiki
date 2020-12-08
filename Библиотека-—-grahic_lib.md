@@ -54,17 +54,17 @@ from ._events import *
 Хранит методы, которые используются в модулях [**`_draw.py`**](#draw) и [**`_events.py`**](#events)
 
 Методы:
-```
-point_min_x(points: Iterable) -> int - ищет минимальную абсциссу из списка координат points координату 
-point_max_x(points: Iterable) -> int - ищет максимальную абсциссу из списка координат points координату 
-point_min_y(points: Iterable) -> int - ищет минимальную ординату из списка координат points координату 
-point_max_y(points: Iterable) -> int - ищет максимальную ординату из списка координат points координату 
-reset(function: Callable[..., None]) -> Callable[..., None] - декоратор, который очищает бинды и удаляет "старые точки" графических примитивов
-transform_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты прямоугольного объекта в квадратные
-transform_line_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты линии в вертикальное или горизонтальное положение
-transform_line_sequence(point_storage: Iterable) -> Tuple[(int, float), (int, float), (int, float), (int, float)] - находит координаты прямоугольника, который описывает последовательность прямых
-detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None] - определяет tag объекта, на который нажимает пользователь
-select_style(italicB: bool, boldB: bool, family: str, size: str) -> tkinter.font.Font - возвращает сформированный шрифт для текста
+```python
+def point_min_x(points: Iterable) -> int - ищет минимальную абсциссу из списка координат points координату 
+def point_max_x(points: Iterable) -> int - ищет максимальную абсциссу из списка координат points координату 
+def point_min_y(points: Iterable) -> int - ищет минимальную ординату из списка координат points координату 
+def point_max_y(points: Iterable) -> int - ищет максимальную ординату из списка координат points координату 
+def reset(function: Callable[..., None]) -> Callable[..., None] - декоратор, который очищает бинды и удаляет "старые точки" графических примитивов
+def transform_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты прямоугольного объекта в квадратные
+def transform_line_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты линии в вертикальное или горизонтальное положение
+def transform_line_sequence(point_storage: Iterable) -> Tuple[(int, float), (int, float), (int, float), (int, float)] - находит координаты прямоугольника, который описывает последовательность прямых
+def detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None] - определяет tag объекта, на который нажимает пользователь
+def select_style(italicB: bool, boldB: bool, family: str, size: str) -> tkinter.font.Font - возвращает сформированный шрифт для текста
 ```
 
 ***
