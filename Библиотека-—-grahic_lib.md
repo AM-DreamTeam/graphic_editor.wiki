@@ -41,7 +41,7 @@ __all__ = ["_graphic_core"]
 
 Графическое ядро для работы с примитивами:
 
-```
+```python
 from ._events import *
 ```
 
@@ -75,12 +75,12 @@ def select_style(italicB: bool, boldB: bool, family: str, size: str) -> tkinter.
 
 В классе **`TextSettingsWindow`** создаётся новое модальное окно для настроек текста
 
-```
+```python
 class TextSettingsWindow(tkinter.Toplevel):
-    __init__(self, root: tkinter.Tk, *, text: str, family: str, size: str, italic: bool, bold: bool, color: str, **kwargs) -> None - инициализация класса
-    choose_color(self) -> None - подгружает модальное окно с выбором цвета и перезаписывает переменную хранения текста + меняет цвет кнопки
-    submit(self) -> None - закрывает текущее модальное окно, если всё подходит под условие выхода
-    get_data(self) -> tuple - возвращает настройки текста из модального окна
+    def __init__(self, root: tkinter.Tk, *, text: str, family: str, size: str, italic: bool, bold: bool, color: str, **kwargs) -> None - инициализация класса
+    def choose_color(self) -> None - подгружает модальное окно с выбором цвета и перезаписывает переменную хранения текста + меняет цвет кнопки
+    def submit(self) -> None - закрывает текущее модальное окно, если всё подходит под условие выхода
+    def get_data(self) -> tuple - возвращает настройки текста из модального окна
 ```
 
 ***
@@ -93,23 +93,23 @@ class TextSettingsWindow(tkinter.Toplevel):
 
 В классе **`Draw`** прописана вся логика работы с графическими примитивами
 
-```
+```python
 class Draw:
-    __init__(self, event: Event, canvas: CustomCanvas) -> None - инициализация класса
-    point(self, *, size: int = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, eraser: bool = False, debug_mode: bool = False) -> None - рисует точку на месте курсора
-    line(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - рисует линию по заданным точкам
-    oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
-    rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
-    polygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
-    text_creation(self) -> None - вызывает модальное окно с настройками текста, создаёт или редактирует текст на canvas'e (слое)
-    coordinate_plane(self, *, thickness: int or float = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - отрисовка двумерной координатной плоскости на canvas'е (слое)
-    move(self) -> None - двигает объекты на canvas'e (слое)
-    fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
-    thickness_objects(self, *, thickness: int or float = DEFAULT_THICKNESS) -> None - изменяет жирность обводки объекта
-    outline_color_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - изменяет цвет обводки объекта
-    quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
-    on_canvas(self) -> None - проверяет находится ли курсор на canvas'е (слое) или нет
-    undo(self) -> None - отменяет все действия, которые произвёл пользователь с графическими примитивами
+    def __init__(self, event: Event, canvas: CustomCanvas) -> None - инициализация класса
+    def point(self, *, size: int = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, eraser: bool = False, debug_mode: bool = False) -> None - рисует точку на месте курсора
+    def line(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - рисует линию по заданным точкам
+    def oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
+    def rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
+    def polygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
+    def text_creation(self) -> None - вызывает модальное окно с настройками текста, создаёт или редактирует текст на canvas'e (слое)
+    def coordinate_plane(self, *, thickness: int or float = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - отрисовка двумерной координатной плоскости на canvas'е (слое)
+    def move(self) -> None - двигает объекты на canvas'e (слое)
+    def fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
+    def thickness_objects(self, *, thickness: int or float = DEFAULT_THICKNESS) -> None - изменяет жирность обводки объекта
+    def outline_color_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - изменяет цвет обводки объекта
+    def quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
+    def on_canvas(self) -> None - проверяет находится ли курсор на canvas'е (слое) или нет
+    def undo(self) -> None - отменяет все действия, которые произвёл пользователь с графическими примитивами
 ```
 
 ***
