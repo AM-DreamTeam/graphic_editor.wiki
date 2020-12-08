@@ -11,21 +11,13 @@
 
 ***
 
-<h2> Архитектура библиотеки </h2>
-
-<p align="center">
-  <img src='https://www.linkpicture.com/q/Структура-graphic_lib.png' type='image'>
-</p>
-
-***
-
 <a name="init">
     <h2>  __init__.py </h2>
 </a>
 
 Инициализирует графическое ядро:
 
-```diff
+```python
 from . import _graphic_core
 
 __version__ = "in developing ..."
@@ -85,8 +77,6 @@ class TextSettingsWindow(tkinter.Toplevel):
 
 ***
 
-***
-
 <a name="draw">
     <h2> _draw.py </h2>
 </a>
@@ -95,17 +85,17 @@ class TextSettingsWindow(tkinter.Toplevel):
 
 ```python
 class Draw:
-    def __init__(self, event: Event, canvas: CustomCanvas) -> None - инициализация класса
-    def point(self, *, size: int = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, eraser: bool = False, debug_mode: bool = False) -> None - рисует точку на месте курсора
-    def line(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - рисует линию по заданным точкам
-    def oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
-    def rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
-    def polygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
+    def __init__(self, event: tkinter.Event, canvas: _custom_objects.CustomCanvas) -> None - инициализация класса
+    def point(self, *, size: (int, float) = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, debug_mode: bool = False) -> None - рисует точку на месте курсора
+    def line(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - рисует линию по заданным точкам
+    def oval(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
+    def rectangle(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
+    def polygon(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
     def text_creation(self) -> None - вызывает модальное окно с настройками текста, создаёт или редактирует текст на canvas'e (слое)
-    def coordinate_plane(self, *, thickness: int or float = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - отрисовка двумерной координатной плоскости на canvas'е (слое)
+    def coordinate_plane(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - отрисовка двумерной координатной плоскости на canvas'е (слое)
     def move(self) -> None - двигает объекты на canvas'e (слое)
     def fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
-    def thickness_objects(self, *, thickness: int or float = DEFAULT_THICKNESS) -> None - изменяет жирность обводки объекта
+    def thickness_objects(self, *, thickness: (int, float) = DEFAULT_THICKNESS) -> None - изменяет жирность обводки объекта
     def outline_color_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - изменяет цвет обводки объекта
     def quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
     def on_canvas(self) -> None - проверяет находится ли курсор на canvas'е (слое) или нет
@@ -120,21 +110,25 @@ class Draw:
 
 В классе **`Events`** содержатся все бинды для кнопок графического интерфейса приложения
 
-```
+```python
 class Events:
-    __init__(self, root: Tk, used_events: Tuple[str], canvas: CustomCanvas) -> None - инициализация класса
-    event_btnClear(self) -> None - cобытие для кнопки btnClear (очищает текущий слой - canvas)
-    event_btnBrush(self, *, size: int = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, debug_mode: bool = False) -> None - cобытие для кнопки btnBrush (рисует посладовательность точек-отрезков)
-    event_btnCreateLine(self, *, thickness: int = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateLine (рисует отрезок)
-    event_btnCreateOval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateOval (рисует эллипс)
-    event_btnCreateRectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateRectangle (рисует прямоугольник)
-    event_btnCreatePolygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreatePolygon
-    event_undo(self) -> None - событие для бинда отмены действия (Ctrl-z)
-    event_move(self, *, mouse_speed: int = DEFAULT_MOUSE_SPEED) -> None - событие для кнопки btnMove (передвижение графических примитивов)
-    event_btnEraser(self, *, size: int = DEFAULT_ERASER_SIZE) -> None - событе для кнопки btnEraser (ластик)
-    event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
-    event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
-    event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
+    def__init__(self, root: Tk, used_events: Tuple[str], canvas: _custom_objects.CustomCanvas) -> None - инициализация класса
+    def event_btnClear(self) -> None - cобытие для кнопки btnClear (очищает текущий слой - canvas)
+    def event_btnBrush(self, *, size: (int, float) = DEFAULT_BRUSH_SIZE, color: str = DEFAULT_FIRST_COLOR, debug_mode: bool = False) -> None - cобытие для кнопки btnBrush (рисует последовательность точек-отрезков)
+    def event_btnCreateLine(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateLine (рисует отрезок)
+    def event_btnCreateOval(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateOval (рисует эллипс)
+    def event_btnCreateRectangle(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateRectangle (рисует прямоугольник)
+    def event_btnCreatePolygon(self, *, thickness: (int, float) = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreatePolygon (рисует многоугольник)
+    def event_btnCreateText(self) -> None - событие для кнопки btnCreateText (рисует многоугольник)
+    def event_btnCreateVector(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateVector (рисует вектор)
+    def event_btnCreateCoordinatePlane(self, *, thickness: (int, float) = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - событие для кнопки btnCreateCoordinatePlane (рисует двумерную координатную плоскость)
+    def event_undo(self) -> None - событие для бинда отмены действия (Ctrl-z)
+    def event_move(self) -> None - событие для кнопки btnMove (передвижение графических примитивов)
+    def event_btnFill(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnFill (заливка)
+    def event_btnThickness(self, *, thickness: (int, float) = DEFAULT_THICKNESS) -> None - событие для кнопки btnThickness (изменение толщины обводки)
+    def event_btnOutlineColor(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - событие для кнопки btnOutlineColor (изменение цвета обводки)
+    def event_btnQuickEraser(self) -> None - событие для кнопки btnQuickEraser ('быстрый' ластик)
+    def event_onCanvas(self) -> None - событие для canvas'a (трекает находится ли курсор над canvas'ом или нет)
 ```
 
 <sub> 🚧 Последнее обновление: 8.12.2020 </sub>
