@@ -16,7 +16,7 @@
 <ul>
     <li>
         <h4>
-        <a href="#">
+        <a href="https://github.com/AM-DreamTeam/graphic_editor/wiki/core#">
            Ядро
 	</a>
         </h4>
