@@ -5,6 +5,7 @@
 1. [**`__init__.py`**](#init) — инициализирует графическое ядро
 1. [**`_graphic_core.py`**](#graphic_core) — графическое ядро для работы с примитивами
 1. [**`_basic.py`**](#basic) — описаны базовые функции для реализации графических примитивов
+1. [**`_custom_windows.py`**](#windows) — содержит новые всплывающие окна
 1. [**`_draw.py`**](#draw) — содержит все методы с логикой работы графических объектов
 1. [**`_events.py`**](#events) — содержит все события для работы с окном
 
@@ -27,7 +28,7 @@
 ```diff
 from . import _graphic_core
 
-!~ __version__ = "in developing ..." ~!
+__version__ = "in developing ..."
 
 __all__ = ["_graphic_core"]
 ```
@@ -41,7 +42,6 @@ __all__ = ["_graphic_core"]
 Графическое ядро для работы с примитивами:
 
 ```
-from ._custom_objects import *
 from ._events import *
 ```
 
@@ -64,7 +64,26 @@ transform_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tu
 transform_line_coords(old_coords: Tuple[int, int], new_coords: Tuple[int, int]) -> Tuple[int, int] - переводит координаты линии в вертикальное или горизонтальное положение
 transform_line_sequence(point_storage: Iterable) -> Tuple[(int, float), (int, float), (int, float), (int, float)] - находит координаты прямоугольника, который описывает последовательность прямых
 detect_object(event: tkinter.Event, _custom_objetcs.CustomCanvas) -> [str, None] - определяет tag объекта, на который нажимает пользователь
+select_style(italicB: bool, boldB: bool, family: str, size: str) -> tkinter.font.Font - возвращает сформированный шрифт для текста
 ```
+
+***
+
+<a name="windows">
+    <h2> _custom_windows.py </h2>
+</a>
+
+В классе **`TextSettingsWindow`** создаётся новое модальное окно для настроек текста
+
+```
+class TextSettingsWindow(tkinter.Toplevel):
+    __init__(self, root: tkinter.Tk, *, text: str, family: str, size: str, italic: bool, bold: bool, color: str, **kwargs) -> None - инициализация класса
+    choose_color(self) -> None - подгружает модальное окно с выбором цвета и перезаписывает переменную хранения текста + меняет цвет кнопки
+    submit(self) -> None - закрывает текущее модальное окно, если всё подходит под условие выхода
+    get_data(self) -> tuple - возвращает настройки текста из модального окна
+```
+
+***
 
 ***
 
@@ -82,10 +101,15 @@ class Draw:
     oval(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует эллипс по заданным точкам
     rectangle(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_FIRST_COLOR, outcolor: str = DEFAULT_SECOND_COLOR) -> None - рисует прямоугольник по заданным точкам
     polygon(self, *, thickness: int = DEFAULT_THICKNESS, bgcolor: str = DEFAULT_SECOND_COLOR, outcolor: str = DEFAULT_FIRST_COLOR) -> None - рисует многоугольник (последовательность линий) по заданным точкам
-    move(self, *, mouse_speed: int =  DEFAULT_MOUSE_SPEED) -> None - двигает объекты на canvas'e (слое)
+    text_creation(self) -> None - вызывает модальное окно с настройками текста, создаёт или редактирует текст на canvas'e (слое)
+    coordinate_plane(self, *, thickness: int or float = DEFAULT_THICKNESS, color: str = DEFAULT_FIRST_COLOR) -> None - отрисовка двумерной координатной плоскости на canvas'е (слое)
+    move(self) -> None - двигает объекты на canvas'e (слое)
     fill_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - заливка объекта на canvas'е (слое)
+    thickness_objects(self, *, thickness: int or float = DEFAULT_THICKNESS) -> None - изменяет жирность обводки объекта
+    outline_color_objects(self, *, color: str = DEFAULT_CHANGE_COLOR) -> None - изменяет цвет обводки объекта
     quick_eraser(self) -> None - 'быстрый' ластик (за одно касание удаляет графический примитив)
     on_canvas(self) -> None - проверяет находится ли курсор на canvas'е (слое) или нет
+    undo(self) -> None - отменяет все действия, которые произвёл пользователь с графическими примитивами
 ```
 
 ***
