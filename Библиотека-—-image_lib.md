@@ -56,7 +56,7 @@ class Img:
     def apply_filter_1(self, f: tkinter.StringVar) -> None - применяет фильтры первой группы
     def apply_filter_2(self, f: tkinter.StringVar, per: Scale, event: Event) -> None: ... - применяет фильтры второй группы
     def apply_filter_3(self, f: tkinter.StringVar) -> None - применяет фильтры третьей группы
-    def apply_filter_4(self) -> None: ... - применяет четвертый фильтр
+    def apply_filter_4(self) -> None - применяет четвертый фильтр
     def change_layers(self, red: tkinter.Scale, green: tkinter.Scale, blue: tkinter.Scale, event: tkinter.Event) -> None - изменяет насыщенность каждого из 3 слоев: красного, зеленого или синего
     def normalize_image(self) -> None - нормализует изображение 
     def append_image(self) -> None - сохраняет изменения, внесенные после работы методов apply_filter_2 и change_layers
