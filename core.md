@@ -188,7 +188,7 @@ class ListboxToolTip(ToolTipBase):
     def showcontents(self, text: str) -> None
 ```
 
-<sub> 🚧 Последнее обновление: 8.12.2020 </sub>
+<sub> 🚧 Последнее обновление: 19.12.2020 </sub>
 
 <p align="center">
     <a href="#start"> <b> В начало </b> </a>
