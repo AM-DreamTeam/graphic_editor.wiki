@@ -177,14 +177,12 @@ class ToolTipBase:
 class ToolTip(ToolTipBase):
     def __init__(self, button, text):
         ToolTipBase.__init__(self, button)
-        ...
     def showcontents(self, text: str) - задаёт текст tkinter.Label (подсказку)
 
 
 class ListboxToolTip(ToolTipBase):
     def __init__(self, button, items):
         ToolTipBase.__init__(self, button)
-        ...
     def showcontents(self, text: str) -> None
 ```
 
