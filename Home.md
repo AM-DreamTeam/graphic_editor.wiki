@@ -13,3 +13,5 @@
 1. [**`math`**](https://docs.python.org/3/library/math.html)
 1. [**`typing`**](https://docs.python.org/3/library/typing.html)
 1. [**`Pillow (Python Imaging Library)`**](https://pillow.readthedocs.io/en/stable/)
+1. [**`ttkthemes`**](https://ttkthemes.readthedocs.io/en/latest/classes.html)
+1. [**`platform`**](https://docs.python.org/3/library/platform.html)
